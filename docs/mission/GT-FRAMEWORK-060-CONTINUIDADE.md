@@ -46,6 +46,8 @@ Commits locais:
 |---|---|
 | `af540ae53f1d4fe075c6f1bf7d2e1d00c0dc4811` | Implementação P1, documentação do pacote e checks locais. |
 | `e9389a12a76cf8320bb0ae6a54e483c57a0cc053` | Corrige o formato da política Code Audit para validar autoria. |
+| `f67b567e7dc7c12432ca4b484c838e09d67c1947` | Registra a decisão do roadmap, as evidências iniciais e o bloqueio remoto. |
+| `cc2996df3a3d426db196c03ca528d087458de367` | SHA funcional local final: UI Live opcional no runtime, lock corrigido e consumidor mínimo automatizado. |
 
 O endereço `https://github.com/gouveatech/calendar` retornou API 404 na conexão atual, e a busca de repositórios acessíveis não retornou o pacote. Isso não permite distinguir com certeza repositório inexistente de repositório privado ou inacessível. O GitHub connector disponível oferece leitura e operações sobre repositórios existentes, mas não criação; o `gh` CLI não está instalado. Não foi tentado push para o remoto que a conexão não resolve.
 
