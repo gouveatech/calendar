@@ -20,7 +20,8 @@ O repositório local `calendar/` define o pacote `gouveatech/calendar`, PHP `>=8
 - `CalendarEvent`, `CalendarFilter`, `CalendarMode` e `CalendarLocale` validam dados e limites.
 - `CalendarView` renderiza mês, semana e agenda diária em `TrustedHtml`, escapa conteúdo, restringe ações e links a caminhos same-origin, agrupa eventos no timezone selecionado, trata fim exclusivo de eventos multidiários e mantém filtros em navegação GET.
 - A grade mensal vira uma agenda legível em telas até 760px; a semana também se empilha verticalmente. Navegação e filtros continuam como links e formulário HTTP comuns.
-- `CalendarAssets` declara a folha externa no catálogo estável de Assets. UI Live pode substituir o Frame e usa mensagens no idioma escolhido.
+- `CalendarAssets` declara a folha externa no catálogo estável de Assets. UI Live é opcional: quando instalado, o renderer usa o contrato oficial de Frame e mensagens localizadas; sem ele, produz uma região compatível em HTML simples.
+- Um smoke `composer install --no-dev` seguido de `composer minimal-runtime` passou sem UI Live. O lock separa UI Live e seus transitivos em `packages-dev`; runtime fica apenas com UI e Assets.
 - Exemplos, arquitetura, integração, segurança, threat model, acessibilidade e `docs/ai/` documentam os contratos e as responsabilidades do chamador.
 - Drag-and-drop, recorrência, persistência, autorização e consulta de eventos ficaram fora do P1 conforme o roadmap e os limites da biblioteca.
 
@@ -29,11 +30,12 @@ O repositório local `calendar/` define o pacote `gouveatech/calendar`, PHP `>=8
 Ambiente executado: Windows, PHP 8.5.13, Composer 2.9.5 e Chrome real.
 
 - `composer validate --strict`: passou.
-- `composer check`: passou; 9 testes e 42 asserções; lint de 13 arquivos PHP; PHPStan máximo sem erros; `composer audit --locked` online sem advisories; exemplo executável aprovado.
+- `composer check`: passou; 9 testes e 42 asserções; lint de 14 arquivos PHP; PHPStan máximo sem erros; `composer audit --locked` online sem advisories; exemplo executável aprovado.
+- Instalação mínima: `composer install --no-dev` removeu UI Live e os transitivos exclusivamente de desenvolvimento; `composer minimal-runtime` confirmou região, link, evento e fallback.
 - `composer browser`: passou nas larguras 1920, 1440, 1366, 1280, 1024, 768 e 390px, e nas visões semanal e agenda a 390px. O smoke verificou CSS carregado, ausência de overflow horizontal, controles com alvo mínimo de 44px, ausência de handlers/estilos inline, Frame, navegação e formulário.
 - A fixture sem JavaScript foi testada com CSP `script-src 'none'`; Frame, navegação, formulário GET e eventos permaneceram disponíveis.
 - `gtaudit.py scan --changed` e scan do staging: zero achados. `git diff --cached --check`: limpo. `git-meta --range HEAD` com a política corrigida: zero achados.
-- O consumidor e a matriz do GitHub Actions para PHP 8.1–8.5 em Ubuntu/Windows ainda não podem ser executados publicamente sem o repositório remoto.
+- A matriz GitHub está preparada para PHP 8.1–8.5 em Ubuntu/Windows, incluindo execução mínima em 8.1/8.5, mas não pode ser executada publicamente sem o repositório remoto.
 - Não houve teste físico nem com leitor de tela; o browser smoke não é alegado como certificação WCAG ou teste assistivo.
 
 ## Git e publicação

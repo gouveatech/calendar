@@ -6,6 +6,8 @@ namespace GouveaTech\Calendar;
 
 use DateTimeImmutable;
 use GouveaTech\Calendar\Internal\CalendarText;
+use GouveaTech\Ui\Html\Attributes;
+use GouveaTech\Ui\Html\Element;
 use GouveaTech\Ui\Html\Escaper;
 use GouveaTech\Ui\Html\TrustedHtml;
 use GouveaTech\Ui\Html\UrlPolicy;
@@ -34,7 +36,7 @@ final class CalendarView
         CalendarLocale $locale = CalendarLocale::PortugueseBrazil,
     ): TrustedHtml {
         self::assertLocalAction($action);
-        Frames::assertId($frameId);
+        self::assertFrameId($frameId);
         if (!array_is_list($events) || count($events) > self::MAX_EVENTS) {
             throw new InvalidArgumentException('Calendar events must be a list of at most 1000 items.');
         }
@@ -98,12 +100,36 @@ final class CalendarView
         };
         $html .= '</div>';
 
-        return Frames::region($frameId, TrustedHtml::fromTrustedSource($html), [
-            'history' => 'advance',
-            'label' => CalendarText::text($locale, 'calendar'),
-            'messages' => LiveMessages::forLocale($locale->value),
-            'tag' => 'section',
-        ]);
+        $content = TrustedHtml::fromTrustedSource($html);
+        if (class_exists(Frames::class)) {
+            return Frames::region($frameId, $content, [
+                'history' => 'advance',
+                'label' => CalendarText::text($locale, 'calendar'),
+                'messages' => LiveMessages::forLocale($locale->value),
+                'tag' => 'section',
+            ]);
+        }
+
+        return Element::render('section', Attributes::of([
+            'id' => $frameId,
+            'class' => 'gt-frame',
+            'data-gt-frame' => $frameId,
+            'data-gt-history' => 'advance',
+            'aria-label' => CalendarText::text($locale, 'calendar'),
+            'tabindex' => '-1',
+        ]), $content);
+    }
+
+    private static function assertFrameId(string $frameId): void
+    {
+        if (class_exists(Frames::class)) {
+            Frames::assertId($frameId);
+
+            return;
+        }
+        if (preg_match('/\A[A-Za-z][A-Za-z0-9_-]{0,63}\z/D', $frameId) !== 1) {
+            throw new InvalidArgumentException('Calendar frame ids must match [A-Za-z][A-Za-z0-9_-]{0,63}.');
+        }
     }
 
     private static function assertLocalAction(string $action): void

@@ -16,11 +16,11 @@
   "require": {
     "php": ">=8.1 <8.6",
     "gouveatech/assets": "^0.1.0",
-    "gouveatech/ui": "^0.1.1",
-    "gouveatech/ui-live": "^0.1.0"
+    "gouveatech/ui": "^0.1.1"
   },
   "require-dev": {
     "ext-dom": "*",
+    "gouveatech/ui-live": "^0.1.0",
     "phpstan/phpstan": "^2.1",
     "phpunit/phpunit": "^10.5"
   },
@@ -37,6 +37,7 @@
     "analyse": "phpstan analyse --no-progress --memory-limit=1G",
     "security-audit": "composer audit --locked",
     "example": "php examples/basic.php",
+    "minimal-runtime": "php scripts/minimal-runtime-check.php",
     "browser": "php scripts/browser-check.php",
     "check": ["@validate-metadata", "@lint", "@test", "@analyse", "@security-audit", "@example"]
   },
@@ -45,6 +46,9 @@
     "allow-plugins": {},
     "platform-check": true,
     "platform": { "php": "8.1.0" }
+  },
+  "suggest": {
+    "gouveatech/ui-live": "Progressively enhance the calendar region with UI Live Frames; ordinary HTML navigation remains available without it."
   },
   "minimum-stability": "stable",
   "prefer-stable": true

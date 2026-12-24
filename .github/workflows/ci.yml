@@ -59,6 +59,30 @@ jobs:
       - name: Check responsive views, keyboard targets, CSP and no-JavaScript fallback
         run: php scripts/browser-check.php
 
+  minimal-runtime:
+    name: Minimal runtime / ${{ matrix.os }} / PHP ${{ matrix.php }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        php: ['8.1', '8.5']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          tools: composer:v2
+      - name: Install runtime dependencies only
+        run: composer install --no-dev --no-interaction --prefer-dist --no-progress
+      - name: Verify rendering without optional UI Live
+        run: composer minimal-runtime
+
   code-audit:
     name: Code Audit and Git metadata
     runs-on: ubuntu-latest
