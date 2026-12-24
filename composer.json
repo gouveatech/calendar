@@ -1,0 +1,51 @@
+{
+  "name": "gouveatech/calendar",
+  "description": "Accessible server-rendered calendar views with progressive UI Live frames for PHP.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["calendar", "agenda", "php", "server-rendered", "accessibility"],
+  "homepage": "https://github.com/gouveatech/calendar",
+  "authors": [
+    { "name": "Angelo Gouvea", "homepage": "https://github.com/gouveatech" }
+  ],
+  "support": {
+    "issues": "https://github.com/gouveatech/calendar/issues",
+    "source": "https://github.com/gouveatech/calendar",
+    "security": "https://github.com/gouveatech/calendar/security/policy"
+  },
+  "require": {
+    "php": ">=8.1 <8.6",
+    "gouveatech/assets": "^0.1.0",
+    "gouveatech/ui": "^0.1.1",
+    "gouveatech/ui-live": "^0.1.0"
+  },
+  "require-dev": {
+    "ext-dom": "*",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5"
+  },
+  "autoload": {
+    "psr-4": { "GouveaTech\\Calendar\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "GouveaTech\\Calendar\\Tests\\": "tests/" }
+  },
+  "scripts": {
+    "validate-metadata": "composer validate --strict",
+    "lint": "php scripts/lint.php",
+    "test": "phpunit --configuration phpunit.xml.dist --fail-on-skipped --fail-on-warning --fail-on-risky",
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+    "security-audit": "composer audit --locked",
+    "example": "php examples/basic.php",
+    "browser": "php scripts/browser-check.php",
+    "check": ["@validate-metadata", "@lint", "@test", "@analyse", "@security-audit", "@example"]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {},
+    "platform-check": true,
+    "platform": { "php": "8.1.0" }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}

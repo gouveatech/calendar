@@ -1,0 +1,275 @@
+.gt-calendar__content {
+  box-sizing: border-box;
+  color: var(--gt-color-text);
+  min-width: 0;
+  width: 100%;
+}
+
+.gt-calendar__toolbar,
+.gt-calendar__period,
+.gt-calendar__views,
+.gt-calendar__filters {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gt-space-2, 8px);
+  min-width: 0;
+}
+
+.gt-calendar__toolbar {
+  justify-content: space-between;
+  margin-block-end: var(--gt-space-3, 12px);
+}
+
+.gt-calendar__views {
+  border: 1px solid var(--gt-color-border-strong);
+  border-radius: var(--gt-radius-md, 8px);
+  padding: 3px;
+}
+
+.gt-calendar__control,
+.gt-calendar__view {
+  align-items: center;
+  background: var(--gt-color-surface);
+  border: 1px solid var(--gt-color-border-strong);
+  border-radius: var(--gt-radius-sm, 6px);
+  color: var(--gt-color-text);
+  display: inline-flex;
+  font: inherit;
+  justify-content: center;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding: 0.4rem 0.75rem;
+  text-decoration: none;
+}
+
+.gt-calendar__control:hover,
+.gt-calendar__view:hover {
+  background: var(--gt-color-surface-sunken);
+  color: var(--gt-color-text);
+}
+
+.gt-calendar__control:focus-visible,
+.gt-calendar__view:focus-visible,
+.gt-calendar__filter select:focus-visible {
+  outline: 3px solid var(--gt-color-focus-ring);
+  outline-offset: 2px;
+  position: relative;
+  z-index: 1;
+}
+
+.gt-calendar__control--today,
+.gt-calendar__control--submit,
+.gt-calendar__view.is-current {
+  background: var(--gt-color-action-bg);
+  border-color: var(--gt-color-action-bg);
+  color: var(--gt-color-action-text);
+}
+
+.gt-calendar__control--today:hover,
+.gt-calendar__control--submit:hover,
+.gt-calendar__view.is-current:hover {
+  background: var(--gt-color-action-bg-hover);
+  border-color: var(--gt-color-action-bg-hover);
+  color: var(--gt-color-action-text);
+}
+
+.gt-calendar__filters {
+  align-items: end;
+  border-block: 1px solid var(--gt-color-border);
+  margin-block: var(--gt-space-3, 12px);
+  padding-block: var(--gt-space-3, 12px);
+  width: 100%;
+}
+
+.gt-calendar__filter {
+  display: flex;
+  flex: 1 1 10rem;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.gt-calendar__filter span,
+.gt-calendar__weekday {
+  color: var(--gt-color-text-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.gt-calendar__filter select {
+  background: var(--gt-color-surface);
+  border: 1px solid var(--gt-color-border-strong);
+  border-radius: var(--gt-radius-sm, 6px);
+  color: var(--gt-color-text);
+  font: inherit;
+  min-block-size: 2.75rem;
+  max-inline-size: 100%;
+  padding-inline: 0.6rem;
+  width: 100%;
+}
+
+.gt-calendar__title {
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.5rem);
+  line-height: 1.35;
+  margin-block: var(--gt-space-3, 12px);
+  overflow-wrap: anywhere;
+}
+
+.gt-calendar__month {
+  min-width: 0;
+  width: 100%;
+}
+
+.gt-calendar__weekdays,
+.gt-calendar__week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.gt-calendar__weekday {
+  background: var(--gt-color-surface-sunken);
+  border-block: 1px solid var(--gt-color-border);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.35rem;
+  text-align: center;
+}
+
+.gt-calendar__weekday abbr {
+  text-decoration: none;
+}
+
+.gt-calendar__day {
+  background: var(--gt-color-surface);
+  border-block-end: 1px solid var(--gt-color-border);
+  border-inline-end: 1px solid var(--gt-color-border);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-block-size: clamp(72px, calc(20dvh - 66px), 132px);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 0.35rem;
+}
+
+.gt-calendar__day.is-outside {
+  background: var(--gt-color-surface-sunken);
+}
+
+.gt-calendar__day.is-today,
+.gt-calendar__agenda-day.is-today {
+  box-shadow: inset 0 0 0 2px var(--gt-color-focus-ring);
+}
+
+.gt-calendar__day-heading,
+.gt-calendar__week-day h3,
+.gt-calendar__agenda-day h3 {
+  font-size: 0.9rem;
+  line-height: 1.35;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.gt-calendar__events {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.gt-calendar__event {
+  background: var(--gt-color-surface-raised);
+  border: 1px solid var(--gt-color-border-strong);
+  border-inline-start: 3px solid var(--gt-color-action-bg);
+  border-radius: var(--gt-radius-sm, 6px);
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.4rem;
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+}
+
+.gt-calendar__event-time {
+  color: var(--gt-color-text-muted);
+  flex: 0 0 auto;
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.gt-calendar__event-title {
+  color: var(--gt-color-text);
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.gt-calendar__month-agenda {
+  display: none;
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.gt-calendar__agenda-day,
+.gt-calendar__week-day {
+  background: var(--gt-color-surface);
+  border: 1px solid var(--gt-color-border);
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: var(--gt-space-3, 12px);
+}
+
+.gt-calendar__agenda-day + .gt-calendar__agenda-day {
+  border-block-start: 0;
+}
+
+.gt-calendar__week-view {
+  display: grid;
+  gap: var(--gt-space-2, 8px);
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  min-width: 0;
+  padding: 0;
+}
+
+.gt-calendar__agenda {
+  min-width: 0;
+}
+
+.gt-calendar__empty {
+  color: var(--gt-color-text-muted);
+  margin-block: var(--gt-space-3, 12px);
+}
+
+@media (max-width: 760px) {
+  .gt-calendar__month {
+    display: none;
+  }
+
+  .gt-calendar__month-agenda {
+    display: block;
+  }
+
+  .gt-calendar__week-view {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gt-calendar__control,
+  .gt-calendar__view {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+}
