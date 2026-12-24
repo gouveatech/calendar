@@ -40,7 +40,7 @@ final class CalendarText
     public static function assertVisible(string $value, int $maxBytes, string $field, bool $allowEmpty): void
     {
         if (strlen($value) > $maxBytes || preg_match('//u', $value) !== 1
-            || preg_match('/[\x00-\x1f\x7f]/u', $value) === 1
+            || preg_match('/\p{Cc}/u', $value) === 1
         ) {
             throw new InvalidArgumentException($field . ' must be valid UTF-8 text within its byte limit.');
         }
@@ -87,6 +87,11 @@ final class CalendarText
         return self::WEEKDAYS_LONG[$locale->value][(int) $date->format('w')];
     }
 
+    public static function timeLabel(DateTimeImmutable $time, CalendarLocale $locale): string
+    {
+        return $locale === CalendarLocale::EnglishUnitedStates ? $time->format('g:i A') : $time->format('H:i');
+    }
+
     public static function text(CalendarLocale $locale, string $key): string
     {
         $texts = [
@@ -95,12 +100,14 @@ final class CalendarText
                 'today' => 'Hoje', 'views' => 'Visualizações do calendário', 'filters' => 'Filtros do calendário',
                 'all' => 'Todos', 'apply' => 'Filtrar', 'clear' => 'Limpar filtros', 'empty' => 'Nenhum evento neste período.',
                 'month' => 'Mês', 'week' => 'Semana', 'agenda' => 'Agenda', 'allDay' => 'Dia inteiro', 'continued' => 'Continua',
+                'more' => '+%d mais',
             ],
             'en-US' => [
                 'calendar' => 'Calendar', 'previous' => 'Previous period', 'next' => 'Next period',
                 'today' => 'Today', 'views' => 'Calendar views', 'filters' => 'Calendar filters',
                 'all' => 'All', 'apply' => 'Filter', 'clear' => 'Clear filters', 'empty' => 'No events in this period.',
                 'month' => 'Month', 'week' => 'Week', 'agenda' => 'Agenda', 'allDay' => 'All day', 'continued' => 'Continues',
+                'more' => '+%d more',
             ],
         ];
 

@@ -2,7 +2,7 @@
 
 ## Data and dates
 
-Build `CalendarEvent` values from records already authorized for the current company or tenant. Supply `DateTimeImmutable` values and choose the visible-range timezone explicitly. The end timestamp is exclusive for multi-day events. An event with no end is displayed only on its start date in the range timezone.
+Build `CalendarEvent` values from records already authorized for the current company or tenant. Supply `DateTimeImmutable` values and choose the visible-range timezone explicitly. The end timestamp is exclusive for multi-day events. An event with no end is displayed only on its start date in the range timezone. Mark date-only events with `allDay: true`: they are calendar dates in the timezone of their own `DateTimeImmutable` values (create them at local midnight), and an end at midnight is exclusive. Busy days are capped in month and week mode with a "+N" link to `view=agenda` for that day, so the application must accept `view=agenda` with the same filters. Filter control ids are `<frameId>-filter-<name>`; use distinct frame ids when a page shows more than one calendar.
 
 Filters are `CalendarFilter` values. The application parses and validates query parameters, creates a filter with an allowed selected option, loads the corresponding authorized event list, and passes both to `CalendarView`. Filter names are constrained and cannot be `date` or `view`. Filter facets are exact string matches.
 

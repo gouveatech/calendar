@@ -208,8 +208,30 @@
   color: var(--gt-color-text);
   min-width: 0;
   overflow-wrap: anywhere;
+}
+
+a.gt-calendar__event-title {
   text-decoration: underline;
   text-underline-offset: 0.12em;
+}
+
+.gt-calendar__more {
+  margin: 0;
+}
+
+.gt-calendar__more-link {
+  align-items: center;
+  color: var(--gt-color-text);
+  display: inline-flex;
+  font-weight: 600;
+  min-block-size: 24px;
+  text-decoration: underline;
+  text-underline-offset: 0.12em;
+}
+
+.gt-calendar__control[aria-disabled="true"] {
+  color: var(--gt-color-text-muted);
+  cursor: not-allowed;
 }
 
 .gt-calendar__month-agenda {
