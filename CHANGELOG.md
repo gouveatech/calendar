@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased — P1
+## 0.1.0 — 2026-12-24
+
+First stable release. See [the release notes](docs/RELEASE-NOTES-v0.1.0.md).
 
 - Add immutable event and filter contracts with bounded input validation.
 - Render accessible month, week and day-agenda views with same-origin navigation and server-side GET filters.
@@ -9,7 +11,7 @@
 - Add PHP 8.1–8.5 Ubuntu/Windows quality matrix and real-browser smoke coverage.
 - Verify the production-only dependency set in a minimal runtime CI job.
 
-### P2 audit fixes (GT-FRAMEWORK-061)
+### Independent audit fixes (GT-FRAMEWORK-061)
 
 - Cap events per day in month (3) and week (10) mode with a "+N" link to the day agenda, bounding markup amplification.
 - End each day at the next calendar midnight, so DST transitions at midnight no longer duplicate events.

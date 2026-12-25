@@ -1,6 +1,6 @@
 # GouveaTech Calendar
 
-Accessible, server-rendered calendar views for PHP 8.1–8.5. This P1 provides month, week and one-day agenda views, server-applied GET filters, responsive CSS, and optional UI Live Frame enhancement. Its HTML navigation and filter form work as ordinary HTTP requests without JavaScript.
+Accessible, server-rendered calendar views for PHP 8.1–8.5. Version 0.1.0 provides month, week and one-day agenda views, server-applied GET filters, responsive CSS, and optional UI Live Frame enhancement. Its HTML navigation and filter form work as ordinary HTTP requests without JavaScript.
 
 ## Install
 
@@ -39,7 +39,9 @@ $html = (new CalendarView())->render(
 echo $html;
 ```
 
-Read the [integration contract](docs/INTEGRATION.md), [architecture](ARCHITECTURE.md), [accessibility notes](docs/ACCESSIBILITY.md) and [security boundary](SECURITY.md). Run `php examples/basic.php` for a complete synthetic-data example.
+Busy days list at most three events per month cell and ten per week day; the rest is an ordinary "+N" link to that day's agenda. All-day events keep their calendar dates in any timezone.
+
+Read the [release notes](docs/RELEASE-NOTES-v0.1.0.md), the [integration contract](docs/INTEGRATION.md), [architecture](ARCHITECTURE.md), [accessibility notes](docs/ACCESSIBILITY.md) and [security boundary](SECURITY.md). Run `php examples/basic.php` for a complete synthetic-data example.
 
 ## Development
 
