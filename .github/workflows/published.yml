@@ -1,0 +1,92 @@
+name: Published package regression
+
+# Runs the audited test suite of tag v0.1.0 against gouveatech/calendar 0.1.0 as distributed by Packagist (vendor/), never
+# against the repository sources.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  RELEASE_TAG: v0.1.0
+  RELEASE_SHA: 4f38150d48d5aa9876a9acc537288cd1d0cbd272
+  # The test suite is the one of the release commit itself.
+  TESTS_SHA: 4f38150d48d5aa9876a9acc537288cd1d0cbd272
+
+jobs:
+  published-suite:
+    name: Packagist 0.1.0 on PHP ${{ matrix.php }} ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+    steps:
+      - name: Check out the release tag history and its test suite
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ env.TESTS_SHA }}
+          path: release
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: dom, mbstring
+          coverage: none
+          tools: composer:v2
+      - name: Install gouveatech/calendar 0.1.0 from Packagist
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir consumer
+          cp -R release/tests consumer/tests
+          cp release/phpunit.xml.dist consumer/
+          cat > consumer/composer.json <<'JSON'
+          {
+            "name": "gouveatech/calendar-published-regression",
+            "description": "Runs the v0.1.0 test suite against the package installed from Packagist.",
+            "license": "MIT",
+            "type": "project",
+            "require": {"gouveatech/calendar": "0.1.0"},
+            "require-dev": {
+              "ext-dom": "*",
+              "gouveatech/ui-live": "^0.1.0",
+              "phpunit/phpunit": "^10.5"
+            },
+            "autoload-dev": {"psr-4": {"GouveaTech\\Calendar\\Tests\\": "tests/"}},
+            "minimum-stability": "stable",
+            "prefer-stable": true,
+            "config": {"preferred-install": "dist", "allow-plugins": {}}
+          }
+          JSON
+          cd consumer
+          composer update --no-interaction --no-progress --prefer-dist
+          composer validate --strict
+          composer audit --locked
+      - name: Verify the installed package is the release tag, file by file
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C release cat-file -t "refs/tags/${RELEASE_TAG}")" = tag
+          test "$(git -C release rev-parse "refs/tags/${RELEASE_TAG}^{commit}")" = "$RELEASE_SHA"
+          test "$(git -C release rev-parse 'HEAD^{commit}')" = "$TESTS_SHA"
+          cd consumer
+          php -r '$l = json_decode(file_get_contents("composer.lock"), true); foreach ($l["packages"] as $p) { if ($p["name"] === "gouveatech/calendar") { echo $p["version"], " ", $p["source"]["reference"], " ", $p["dist"]["reference"], PHP_EOL; exit($p["version"] === "v0.1.0" && $p["source"]["reference"] === getenv("RELEASE_SHA") && $p["dist"]["reference"] === getenv("RELEASE_SHA") ? 0 : 1); } } exit(1);'
+          mkdir ../archive
+          git -C ../release archive --format=tar "$RELEASE_SHA" | tar -x -C ../archive
+          diff -r ../archive vendor/gouveatech/calendar
+          # The stylesheet regression reads resources/ next to tests/: use the distributed copy, not the repository.
+          cp -R vendor/gouveatech/calendar/resources resources
+      - name: Run the release suite against the published package
+        shell: bash
+        run: cd consumer && vendor/bin/phpunit --configuration phpunit.xml.dist --fail-on-skipped
+      - name: Run it again with an authoritative classmap
+        shell: bash
+        run: cd consumer && composer dump-autoload --classmap-authoritative && vendor/bin/phpunit --configuration phpunit.xml.dist --fail-on-skipped
