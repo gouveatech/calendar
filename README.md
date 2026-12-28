@@ -5,7 +5,7 @@ Accessible, server-rendered calendar views for PHP 8.1–8.5. Version 0.1.0 prov
 ## Install
 
 ```sh
-composer require gouveatech/calendar:^0.1
+composer require gouveatech/calendar:^0.2
 ```
 
 The stable runtime dependencies are `gouveatech/ui` and `gouveatech/assets`. `gouveatech/ui-live` is optional: when installed, it enhances the calendar region as a Frame; without it, Calendar emits the same accessible region and its links and GET form work as ordinary HTTP navigation. There is no database, JavaScript runtime, Node.js, React, Vue or Tailwind dependency. Applications load the published stylesheet through the Assets integration or their normal CSS delivery process.
@@ -59,3 +59,11 @@ To verify the minimal runtime by itself, install production dependencies only an
 composer install --no-dev
 composer minimal-runtime
 ```
+
+## License
+
+Starting with `v0.2.0`, this package is source-available under the MIT License, Commons Clause 1.0 and
+GouveaTech Commercial Integration and Attribution Addendum 1.0. It permits free use, modification and
+integration into commercial software and SaaS, and restricts selling or hosting the package itself or a
+substantially equivalent derivative. Earlier releases (`v0.1.0`) remain under their original MIT terms. This is not an
+OSI-approved open source license. See [LICENSE](LICENSE).
